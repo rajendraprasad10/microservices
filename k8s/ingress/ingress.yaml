@@ -1,0 +1,54 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+
+metadata:
+  name: microservices-ingress
+  namespace: microservices
+
+  annotations:
+    nginx.ingress.kubernetes.io/rewrite-target: /$2
+
+spec:
+  ingressClassName: nginx
+
+  rules:
+    - host: micro.local
+
+      http:
+        paths:
+
+          - path: /users(/|$)(.*)
+            pathType: ImplementationSpecific
+
+            backend:
+              service:
+                name: user-service
+                port:
+                  number: 8001
+
+          - path: /products(/|$)(.*)
+            pathType: ImplementationSpecific
+
+            backend:
+              service:
+                name: product-service
+                port:
+                  number: 8002
+
+          - path: /orders(/|$)(.*)
+            pathType: ImplementationSpecific
+
+            backend:
+              service:
+                name: order-service
+                port:
+                  number: 8003
+
+          - path: /notifications(/|$)(.*)
+            pathType: ImplementationSpecific
+
+            backend:
+              service:
+                name: notification-service
+                port:
+                  number: 8004
