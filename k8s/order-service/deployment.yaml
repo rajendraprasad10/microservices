@@ -20,9 +20,9 @@ spec:
       containers:
         - name: order-service
 
-          image: order-service:latest
+          image: 906353/order-service:latest
 
-          imagePullPolicy: Never
+            #imagePullPolicy: Never
 
           ports:
             - containerPort: 8003

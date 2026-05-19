@@ -20,9 +20,9 @@ spec:
       containers:
         - name: product-service
 
-          image: product-service:latest
+          image: 906353/product-service:latest
 
-          imagePullPolicy: Never
+            #imagePullPolicy: Never
 
           ports:
             - containerPort: 8002

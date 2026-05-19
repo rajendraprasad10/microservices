@@ -20,9 +20,9 @@ spec:
       containers:
         - name: notification-service
 
-          image: notification-service:latest
+          image: 906353/notification-service:latest
 
-          imagePullPolicy: Never
+            #imagePullPolicy: Never
 
           ports:
             - containerPort: 8004
